@@ -1,0 +1,147 @@
+// ========== Button Component ==========
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  font-family: $font-family;
+  font-weight: 500;
+  font-size: $font-size-base;
+  padding: $spacing-sm $spacing-lg;
+  min-height: 2.5rem;
+  border: none;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: all $transition-base;
+  outline: none;
+  text-decoration: none;
+  white-space: nowrap;
+  background: $color-neutral-100;
+  color: $color-neutral-700;
+
+  &:hover:not(:disabled) {
+    background: $color-neutral-200;
+    color: $color-neutral-900;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary-500;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  // Sizes
+  &-sm {
+    font-size: $font-size-sm;
+    padding: $spacing-sm $spacing-md;
+    min-height: 2rem;
+  }
+
+  &-lg {
+    font-size: $font-size-lg;
+    padding: $spacing-md $spacing-xl;
+    min-height: 3rem;
+  }
+
+  // Variants
+  &-primary {
+    background: linear-gradient(135deg, $color-primary-500, $color-primary-600);
+    color: white;
+    box-shadow: $shadow-sm;
+
+    &:hover:not(:disabled) {
+      background: linear-gradient(135deg, $color-primary-600, $color-primary-700);
+      box-shadow: $shadow-md;
+      transform: translateY(-1px);
+    }
+
+    &:active:not(:disabled) {
+      transform: translateY(0);
+      box-shadow: $shadow-sm;
+    }
+  }
+
+  &-secondary {
+    background: linear-gradient(135deg, $color-neutral-600, $color-neutral-700);
+    color: white;
+    box-shadow: $shadow-sm;
+
+    &:hover:not(:disabled) {
+      background: linear-gradient(135deg, $color-neutral-700, $color-neutral-800);
+      box-shadow: $shadow-md;
+      transform: translateY(-1px);
+    }
+  }
+
+  &-outline {
+    background: transparent;
+    color: $color-primary-600;
+    border: 2px solid $color-primary-500;
+
+    &:hover:not(:disabled) {
+      background: $color-primary-50;
+      border-color: $color-primary-600;
+      color: $color-primary-700;
+    }
+  }
+
+  &-ghost {
+    background: transparent;
+    color: $color-neutral-700;
+
+    &:hover:not(:disabled) {
+      background: $color-neutral-100;
+      color: $color-neutral-900;
+    }
+  }
+
+  &-danger {
+    background: linear-gradient(135deg, $color-error, #dc2626);
+    color: white;
+    box-shadow: $shadow-sm;
+
+    &:hover:not(:disabled) {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      box-shadow: $shadow-md;
+      transform: translateY(-1px);
+    }
+  }
+
+  // Full Width
+  &-full-width,
+  &-full {
+    width: 100%;
+  }
+
+  // Loading State
+  &-loading {
+    cursor: wait;
+  }
+
+  &-spinner {
+    display: inline-flex;
+    width: 1em;
+    height: 1em;
+    animation: spin 0.8s linear infinite;
+  }
+
+  &-content-loading {
+    opacity: 0.7;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}

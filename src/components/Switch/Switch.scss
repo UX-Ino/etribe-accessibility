@@ -1,0 +1,116 @@
+@use "../../assets/styles/abstracts" as *;
+
+.switch-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.switch-label {
+  font-size: $font-size-sm;
+  color: $color-neutral-700;
+  font-weight: 500;
+  user-select: none;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+
+  &__input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+
+    &:checked+.switch__slider {
+      &::before {
+        transform: translateX(100%);
+      }
+    }
+
+    &:focus+.switch__slider {
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+    }
+
+    &:disabled+.switch__slider {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &__slider {
+    display: block;
+    border-radius: 100px;
+    transition: all $transition-base;
+    position: relative;
+    background: $color-neutral-300;
+
+    &::before {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      transition: all $transition-base;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  &--sm {
+    width: 36px;
+    height: 20px;
+
+    .switch__slider::before {
+      width: 16px;
+      height: 16px;
+      left: 2px;
+      top: 2px;
+    }
+  }
+
+  &--md {
+    width: 44px;
+    height: 24px;
+
+    .switch__slider::before {
+      width: 20px;
+      height: 20px;
+      left: 2px;
+      top: 2px;
+    }
+  }
+
+  &--lg {
+    width: 52px;
+    height: 28px;
+
+    .switch__slider::before {
+      width: 24px;
+      height: 24px;
+      left: 2px;
+      top: 2px;
+    }
+  }
+
+  &--primary .switch__input:checked+.switch__slider {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+
+  &--success .switch__input:checked+.switch__slider {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  }
+
+  &--warning .switch__input:checked+.switch__slider {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  }
+
+  &--danger .switch__input:checked+.switch__slider {
+    background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+  }
+
+  &--disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}

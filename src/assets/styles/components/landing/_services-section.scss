@@ -1,0 +1,223 @@
+// ==========================================
+// Services Section Styles
+// ==========================================
+
+@use '../../abstracts' as *;
+
+// ==========================================
+// Services Section Styles
+// ==========================================
+
+@use '../../abstracts' as *;
+
+.services-section {
+  padding: 5rem 0; // py-20
+  background-color: $white; // clean white background
+
+  &__container {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 1rem;
+    padding-left: 1rem; // px-4
+
+    // container
+    @include respond-to('tablet') {
+      max-width: 640px;
+    }
+
+    @include respond-to('desktop') {
+      max-width: 1024px;
+    }
+
+    @include respond-to('desktop-large') {
+      max-width: 1280px;
+    }
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: 3rem; // mb-12
+  }
+
+  &__title {
+    font-size: 1.875rem; // text-3xl
+    font-weight: 700;
+    margin-bottom: 1rem; // mb-4
+    line-height: 1.2;
+    color: #000000;
+  }
+
+  &__description {
+    color: $gray-600;
+    max-width: 42rem; // max-w-2xl
+    margin: 0 auto;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem; // gap-6
+
+    @include respond-to('tablet') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to('desktop-large') {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}
+
+// Theme Mixin
+@mixin service-theme($bg-color, $border-color, $text-color, $icon-bg, $btn-bg, $btn-hover) {
+  background-color: $bg-color;
+  border-color: $border-color;
+
+  .service-card__version,
+  .service-card__title {
+    color: $text-color;
+  }
+
+  .service-card__icon-wrapper {
+    background-color: $icon-bg;
+    color: $text-color;
+  }
+
+  .service-card__feature-icon {
+    color: $text-color;
+  }
+
+  .service-card__button {
+    background-color: $btn-bg;
+
+    &:hover {
+      background-color: $btn-hover;
+    }
+  }
+}
+
+.service-card {
+  background: $white;
+  border: 1px solid $border-color-light;
+  border-radius: $radius-md; // rounded-md
+  padding: 1.5rem; // p-6
+  transition: box-shadow 0.2s, transform 0.2s;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    box-shadow: $shadow-sm;
+  }
+
+  // Theme Variations
+  &--red {
+    // Total Care (Main)
+    @include service-theme($brand-red-50, $brand-red-200, $brand-red-600, $brand-red-100, $brand-red-600, $brand-red-700);
+  }
+
+  &--black {
+    // Regular (Sub)
+    @include service-theme($gray-50, $gray-300, $gray-900, $gray-200, $gray-900, $black);
+  }
+
+  &--gray {
+    // Mini
+    @include service-theme(#ffffff, $gray-200, $gray-600, $gray-100, $gray-600, $gray-700);
+  }
+
+  &--dark-red {
+    // Consulting
+    @include service-theme($brand-red-50, $brand-red-200, $brand-red-800, $brand-red-100, $brand-red-800, $brand-red-900);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem; // mb-4
+  }
+
+  &__icon-wrapper {
+    width: 3rem; // w-12
+    height: 3rem; // h-12
+    border-radius: $radius-lg; // rounded-lg
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__icon {
+    width: 1.5rem; // w-6
+    height: 1.5rem; // h-6
+  }
+
+  &__version {
+    font-weight: 600;
+  }
+
+  &__title {
+    font-size: 1.125rem; // text-lg (roughly) -> actually h3 default
+    font-weight: 600;
+    margin-bottom: 0.25rem; // mb-1
+  }
+
+  &__subtitle {
+    font-size: 0.875rem; // text-sm
+    color: $gray-500;
+    margin-bottom: 0.75rem; // mb-3
+  }
+
+  &__tagline {
+    color: $gray-800;
+    margin-bottom: 1rem; // mb-4
+    font-weight: 400;
+  }
+
+  &__features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem 0; // mb-6
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem; // space-y-2
+  }
+
+  &__feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem; // gap-2
+    font-size: 0.875rem; // text-sm
+    color: $gray-600;
+  }
+
+  &__feature-icon {
+    width: 1rem; // w-4
+    height: 1rem; // h-4
+    flex-shrink: 0;
+    margin-top: 0.125rem; // mt-0.5
+  }
+
+  &__button {
+    margin-top: auto;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem; // gap-2
+    padding: 0.75rem 0; // py-3
+    border-radius: $radius-lg; // rounded-lg
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.2s;
+    cursor: pointer;
+  }
+
+  &__button-icon {
+    width: 1rem;
+    height: 1rem;
+  }
+}

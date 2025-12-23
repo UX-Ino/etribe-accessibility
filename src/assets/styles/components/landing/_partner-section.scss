@@ -1,0 +1,246 @@
+// ==========================================
+// Partner Section Styles (Semantic UI Stripe & Cards)
+// ==========================================
+
+@use "../../abstracts" as *;
+
+.partner-section {
+  padding: 6rem 0;
+  background: $white;
+
+  &__container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  &__title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    color: $gray-900;
+    letter-spacing: -0.02em;
+  }
+
+  &__description {
+    font-size: 1.125rem;
+    color: $gray-600;
+    line-height: 1.6;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+}
+
+.partner-stats {
+  max-width: 800px;
+  margin: 0 auto 5rem;
+  padding: 3rem 2rem;
+  background-color: $white;
+  border: 1px solid $border-color-light;
+  border-radius: $radius-md;
+  text-align: center;
+  box-shadow: $shadow-sm;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+    color: $brand-red-600;
+  }
+
+  &__title {
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  &__number {
+    font-size: 4rem;
+    font-weight: 800;
+    color: $gray-900;
+    line-height: 1;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  &__text {
+    font-size: 1.125rem;
+    color: $gray-500;
+  }
+}
+
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 5rem;
+
+  @include respond-to(tablet) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.partner-card {
+  background-color: $white;
+  padding: 2rem 1.5rem;
+  border-radius: $radius-md;
+  border: 1px solid $border-color-light;
+  text-align: center;
+  transition: all $transition-base;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    box-shadow: $shadow-md;
+    border-color: $gray-300;
+    transform: translateY(-4px);
+  }
+
+  &__icon-wrap {
+    width: 64px;
+    height: 64px;
+    background-color: $gray-50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    color: $gray-400;
+    border-radius: 16px;
+    transition: all $transition-fast;
+
+    .partner-card:hover & {
+      color: $brand-red-600;
+      background-color: $brand-red-50;
+    }
+
+    svg {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  &__name {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: $gray-900;
+  }
+
+  &__badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.875rem;
+    color: $green-600;
+    font-weight: 600;
+  }
+}
+
+.cert-info {
+  max-width: 960px;
+  margin: 0 auto;
+  background-color: $white;
+  border-radius: $radius-md;
+  border: 1px solid $border-color-light;
+  box-shadow: $shadow-sm;
+  padding: 4rem 3rem;
+
+  &__title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: $gray-900;
+  }
+
+  &__grid {
+    display: grid;
+    gap: 4rem;
+
+    @include respond-to(tablet) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__subtitle {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: $gray-900;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cert-step-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 1rem;
+      color: $gray-700;
+      margin-bottom: 1rem;
+
+      .step-num {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background-color: $brand-red-600;
+        color: $white;
+        font-size: 0.875rem;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+    }
+  }
+
+  .cert-benefit-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1rem;
+      color: $gray-700;
+      margin-bottom: 1rem;
+
+      .list-icon {
+        color: $brand-red-600;
+        flex-shrink: 0;
+      }
+    }
+  }
+
+  &__action {
+    margin-top: 4rem;
+    text-align: center;
+    border-top: 1px solid $border-color-light;
+    padding-top: 3rem;
+  }
+
+  &__link {
+    min-height: 52px;
+    padding: 0 32px;
+    font-size: 1.125rem;
+  }
+}

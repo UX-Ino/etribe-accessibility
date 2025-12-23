@@ -1,0 +1,91 @@
+// ==========================================
+// Accessibility Variables
+// 웹 접근성 관련 색상 및 설정
+// ==========================================
+
+// 일반 모드 색상 (명도 대비 4.5:1 이상)
+:root {
+  // Primary colors
+  --color-primary: #e1002a; // Brand Red
+  --color-primary-hover: #be0023; // Darker Red
+  --color-primary-light: #fdf2f4; // Very Light Red
+
+  // Text colors
+  --color-text-primary: #1a1a1a; // 대비율 약 13:1
+  --color-text-secondary: #4a4a4a; // 대비율 약 8:1
+  --color-text-tertiary: #666666; // 대비율 약 5.7:1
+  --color-text-inverse: #ffffff;
+
+  // Background colors
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f8f9fa;
+  --color-bg-tertiary: #e9ecef;
+  --color-bg-dark: #212529;
+
+  // Border colors
+  --color-border-light: #e0e0e0;
+  --color-border-medium: #bdbdbd;
+  --color-border-dark: #757575;
+
+  // Status colors (with proper contrast)
+  --color-success: #2e7d32; // Green
+  --color-warning: #ed6c02; // Orange
+  --color-error: #d32f2f; // Red
+  --color-info: #0288d1; // Blue
+
+  // 글자 크기 (기본)
+  --font-size-root: 16px;
+  --font-size-scale: 1;
+}
+
+// 고대비 모드 (명도 대비 7:1 이상)
+[data-high-contrast="true"] {
+  --color-primary: #be0023; // Darker Red for High Contrast
+  --color-primary-hover: #9d0222;
+  --color-primary-light: #fde6e9;
+
+  --color-text-primary: #000000; // 대비율 21:1
+  --color-text-secondary: #1a1a1a; // 대비율 약 13:1
+  --color-text-tertiary: #333333; // 대비율 약 10:1
+  --color-text-inverse: #ffffff;
+
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f0f0f0;
+  --color-bg-tertiary: #d0d0d0;
+  --color-bg-dark: #000000;
+
+  --color-border-light: #bdbdbd;
+  --color-border-medium: #757575;
+  --color-border-dark: #424242;
+
+  --color-success: #1b5e20;
+  --color-warning: #e65100;
+  --color-error: #b71c1c;
+  --color-info: #01579b;
+}
+
+// 글자 크기 조절
+[data-font-size="normal"] {
+  --font-size-scale: 1;
+}
+
+[data-font-size="large"] {
+  --font-size-scale: 1.25;
+}
+
+[data-font-size="xlarge"] {
+  --font-size-scale: 1.5;
+}
+
+// 포커스 스타일
+$focus-outline-width: 3px;
+$focus-outline-color: var(--color-primary);
+$focus-outline-offset: 2px;
+$focus-outline-style: solid;
+
+// 터치 타겟 최소 크기 (WCAG 2.5.5)
+$min-touch-target-size: 44px;
+
+// 애니메이션 설정
+$transition-duration: 200ms;
+$transition-easing: cubic-bezier(0.4, 0, 0.2, 1);

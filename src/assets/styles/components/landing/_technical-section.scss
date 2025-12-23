@@ -1,0 +1,251 @@
+// ==========================================
+// Technical Section Styles (Semantic UI Stripe)
+// ==========================================
+
+@use "../../abstracts" as *;
+
+.technical-section {
+  padding: 6rem 0;
+  background: $white;
+
+  &__container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+
+  &__title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    color: $gray-900;
+    letter-spacing: -0.02em;
+  }
+
+  &__description {
+    font-size: 1.125rem;
+    color: $gray-600;
+    max-width: 760px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+}
+
+.tech-block {
+  margin-bottom: 6rem;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid $border-color-light;
+    padding-bottom: 1.25rem;
+  }
+
+  &__icon {
+    color: $brand-red-600;
+    width: 32px;
+    height: 32px;
+  }
+
+  &__title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: $gray-900;
+    letter-spacing: -0.01em;
+  }
+
+  &__description {
+    font-size: 1.125rem;
+    color: $gray-600;
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+  }
+}
+
+.kwcag-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(1, 1fr);
+
+  @include respond-to(tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to(desktop) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.kwcag-item {
+  padding: 2.5rem 1.5rem;
+  background-color: $white;
+  border: 1px solid $border-color-light;
+  border-radius: $radius-md;
+  transition: all $transition-base;
+  text-align: center;
+
+  &:hover {
+    box-shadow: $shadow-md;
+    transform: translateY(-4px);
+    border-color: $gray-300;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  &__icon {
+    color: $brand-red-600;
+    width: 48px;
+    height: 48px;
+    background-color: $brand-red-50;
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__title {
+    font-size: 1.125rem;
+    font-weight: 800;
+    color: $gray-900;
+  }
+
+  &__desc {
+    font-size: 0.9375rem;
+    color: $gray-600;
+    line-height: 1.6;
+  }
+}
+
+.tools-grid {
+  display: grid;
+  gap: 1.5rem;
+
+  @include respond-to(tablet) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.tool-card {
+  background-color: $white;
+  padding: 2.5rem 2rem;
+  border-radius: $radius-md;
+  border: 1px solid $border-color-light;
+  text-align: center;
+  transition: all $transition-base;
+
+  &:hover {
+    box-shadow: $shadow-md;
+    border-color: $gray-300;
+    transform: translateY(-4px);
+  }
+
+  &__name {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    color: $brand-red-600;
+    letter-spacing: -0.01em;
+  }
+
+  &__desc {
+    font-size: 1rem;
+    color: $gray-600;
+    line-height: 1.6;
+  }
+}
+
+// Code Tabs (Clean & Modern)
+.code-tabs {
+  margin-bottom: 2rem;
+
+  &__list {
+    display: flex;
+    justify-content: flex-start;
+    gap: 8px;
+    margin-bottom: -1px;
+    background: $gray-50;
+    padding: 8px;
+    border-radius: $radius-md $radius-md 0 0;
+    border: 1px solid $border-color-light;
+    border-bottom: none;
+  }
+}
+
+.code-tab {
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: $radius-sm;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: $gray-500;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    color: $gray-700;
+    background-color: $white;
+  }
+
+  &.active,
+  &[aria-selected="true"] {
+    color: $brand-red-600;
+    background-color: $white;
+    box-shadow: $shadow-sm;
+    border-color: rgba(225, 0, 42, 0.1);
+  }
+}
+
+.code-panel {
+  background-color: $white;
+  border-radius: 0 0 $radius-md $radius-md;
+  border: 1px solid $border-color-light;
+  overflow: hidden;
+  box-shadow: $shadow-sm;
+
+  .code-block {
+    margin: 0;
+    padding: 2rem;
+    background-color: #1e1e1e; // Modern Dark VS Code style for code
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Menlo', monospace;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: #d4d4d4;
+  }
+
+  .code-note {
+    padding: 1.25rem 2rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    &.error {
+      background-color: #fff1f2;
+      color: $brand-red-600;
+      border-top: 1px solid rgba(225, 0, 42, 0.1);
+    }
+
+    &.success {
+      background-color: #f0fdf4;
+      color: #16a34a;
+      border-top: 1px solid rgba(22, 163, 74, 0.1);
+    }
+  }
+}

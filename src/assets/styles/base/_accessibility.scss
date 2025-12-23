@@ -1,0 +1,142 @@
+// ==========================================
+// Accessibility Base Styles
+// 웹 접근성 기본 스타일
+// ==========================================
+
+@use '../abstracts/accessibility-variables' as *;
+
+// Visually Hidden (스크린리더 전용 텍스트)
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+// Skip Navigation
+.skip-navigation {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  z-index: 9999;
+  padding: 12px 24px;
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0 0 4px 0;
+  transition: top $transition-duration $transition-easing;
+
+  &:focus {
+    top: 0;
+    outline: 3px solid var(--color-primary-hover);
+    outline-offset: 2px;
+  }
+}
+
+// 포커스 스타일 강화
+:focus-visible {
+  outline: $focus-outline-width $focus-outline-style $focus-outline-color;
+  outline-offset: $focus-outline-offset;
+}
+
+// 버튼 및 링크 포커스 제거 (클릭/터치 시)
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+// 고대비 모드에서 링크 밑줄 표시
+[data-high-contrast="true"] {
+  a {
+    text-decoration: underline;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  // 버튼 테두리 강조
+  button,
+  .button {
+    border: 2px solid currentColor;
+  }
+}
+
+// 글자 크기 적용
+html {
+  font-size: calc(var(--font-size-root) * var(--font-size-scale));
+}
+
+// 애니메이션 감소 모드 (prefers-reduced-motion)
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// 터치 타겟 최소 크기 보장
+button,
+a,
+input[type="checkbox"],
+input[type="radio"],
+select {
+  min-width: $min-touch-target-size;
+  min-height: $min-touch-target-size;
+
+  // 작은 요소의 경우 패딩으로 조정
+  &.small {
+    padding: 12px;
+  }
+}
+
+// 테이블 접근성
+table {
+  caption {
+    padding: 12px;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  th {
+    font-weight: 600;
+    text-align: left;
+  }
+}
+
+// ARIA 상태에 따른 스타일
+[aria-disabled="true"],
+[aria-readonly="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+[aria-current="page"] {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+// Inert 요소 (모달 백그라운드)
+[inert] {
+  pointer-events: none;
+  user-select: none;
+
+  * {
+    pointer-events: none;
+    user-select: none;
+  }
+}

@@ -1,0 +1,143 @@
+// ==========================================
+// Hero Section Styles (Semantic UI Masthead)
+// ==========================================
+
+@use '../../abstracts' as *;
+
+.hero-section {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rem 0 6rem;
+  background: transparent; // Inherits body dot grid
+  text-align: center;
+  overflow: hidden;
+
+  &__container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    max-width: 1100px;
+    z-index: 1;
+  }
+
+  &__content {
+    max-width: 900px;
+    margin: 0 auto;
+    animation: fadeInUp 0.8s ease-out;
+  }
+
+  &__title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    color: $gray-900;
+    letter-spacing: -0.03em;
+
+    @include respond-to('desktop') {
+      font-size: 4rem;
+    }
+  }
+
+  &__highlight {
+    display: block;
+    color: $brand-red-600;
+  }
+
+  &__description {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: $gray-600;
+    margin: 0 auto 3rem;
+    max-width: 680px;
+
+    @include respond-to('desktop') {
+      font-size: 1.25rem;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    justify-content: center;
+    align-items: center;
+
+    @include respond-to('tablet') {
+      flex-direction: row;
+    }
+  }
+
+  // Hero Buttons (Large & Clean)
+  &__button {
+    min-height: 56px;
+    padding: 0 32px;
+    font-size: 1.125rem;
+    font-weight: 600;
+
+    &--primary {
+      // styles already applied by .btn-primary
+    }
+
+    &--outline {
+      background: $white;
+      border-color: $border-color-light;
+      color: $gray-700;
+
+      &:hover {
+        background: $gray-50;
+        border-color: $gray-300;
+        color: $gray-900;
+      }
+    }
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 2rem;
+    margin-top: 6rem;
+    padding-top: 4rem;
+    border-top: 1px solid $border-color-light;
+
+    @include respond-to('tablet') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__stat-card {
+    padding: 1.5rem;
+    background: transparent;
+  }
+
+  &__stat-value {
+    color: $brand-red-600;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  &__stat-label {
+    color: $gray-500;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,122 @@
+@use "../abstracts" as *;
+
+// ========== Guide Layout ==========
+
+.guide-layout {
+  display: flex;
+  min-height: 100vh;
+  background: $color-neutral-50;
+}
+
+// Sidebar
+.guide-sidebar {
+  width: 280px;
+  background: white;
+  border-right: 1px solid $color-neutral-200;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+
+  &__header {
+    padding: $spacing-xl;
+    border-bottom: 1px solid $color-neutral-200;
+  }
+
+  &__title {
+    font-size: $font-size-2xl;
+    font-weight: 700;
+    margin-bottom: $spacing-xs;
+
+    a {
+      color: $color-neutral-900;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+    }
+  }
+
+  &__subtitle {
+    font-size: $font-size-sm;
+    color: $color-neutral-500;
+    margin: 0;
+  }
+}
+
+// Navigation
+.guide-nav {
+  padding: $spacing-lg;
+  flex: 1;
+
+  &__section {
+    margin-bottom: $spacing-xl;
+  }
+
+  &__section-title {
+    font-size: $font-size-xs;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $color-neutral-500;
+    margin-bottom: $spacing-md;
+  }
+
+  &__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+  }
+
+  &__link {
+    display: block;
+    padding: $spacing-sm $spacing-md;
+    border-radius: $radius-md;
+    color: $color-neutral-700;
+    text-decoration: none;
+    font-size: $font-size-base;
+    font-weight: 500;
+    transition: all $transition-fast;
+
+    &:hover {
+      background: $color-neutral-100;
+      color: $color-neutral-900;
+    }
+
+    &--active {
+      background: linear-gradient(135deg, $color-primary-500, $color-primary-600);
+      color: white;
+      box-shadow: $shadow-sm;
+
+      &:hover {
+        background: linear-gradient(135deg, $color-primary-600, $color-primary-700);
+      }
+    }
+  }
+}
+
+// Content
+.guide-content {
+  flex: 1;
+  margin-left: 280px;
+  padding: $spacing-2xl;
+  max-width: 1200px;
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .guide-sidebar {
+    width: 100%;
+    position: relative;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid $color-neutral-200;
+  }
+
+  .guide-content {
+    margin-left: 0;
+    padding: $spacing-lg;
+  }
+}

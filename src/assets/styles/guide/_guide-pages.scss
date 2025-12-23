@@ -1,0 +1,212 @@
+@use "../abstracts" as *;
+
+// ========== Guide Pages ==========
+
+.guide-page {
+  max-width: 1000px;
+
+  h1 {
+    font-size: $font-size-4xl;
+    font-weight: 800;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: $spacing-md;
+    letter-spacing: -0.02em;
+  }
+}
+
+.guide-intro {
+  font-size: $font-size-lg;
+  color: $color-neutral-600;
+  margin-bottom: $spacing-2xl;
+  line-height: 1.8;
+  padding: $spacing-lg;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+  border-left: 4px solid #667eea;
+  border-radius: $radius-md;
+}
+
+.guide-section {
+  margin: $spacing-2xl 0;
+  padding: $spacing-xl;
+  background: white;
+  border-radius: $radius-lg;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(102, 126, 234, 0.1);
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+  }
+
+  h2 {
+    font-size: $font-size-2xl;
+    font-weight: 700;
+    color: $color-neutral-900;
+    margin-bottom: $spacing-lg;
+    padding-bottom: $spacing-md;
+    border-bottom: 3px solid transparent;
+    border-image: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    border-image-slice: 1;
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      border-radius: 2px;
+    }
+  }
+
+  ul {
+    padding-left: $spacing-xl;
+    color: $color-neutral-700;
+    list-style-type: none;
+    margin-bottom: $spacing-lg;
+
+    li {
+      margin-bottom: $spacing-md;
+      line-height: 1.8;
+      padding-left: $spacing-md;
+      font-size: 15px;
+      position: relative;
+
+      &::before {
+        content: '▸';
+        position: absolute;
+        left: 0;
+        color: #667eea;
+        font-weight: bold;
+      }
+
+      strong {
+        color: $color-neutral-900;
+        font-weight: 600;
+      }
+
+      // 중첩 리스트 스타일
+      ul {
+        margin-top: $spacing-sm;
+        margin-bottom: $spacing-sm;
+        padding-left: $spacing-lg;
+
+        li::before {
+          content: '•';
+          color: #764ba2;
+        }
+      }
+    }
+  }
+
+  pre {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    padding: $spacing-lg;
+    border-radius: $radius-md;
+    overflow-x: auto;
+    margin: $spacing-md 0;
+    color: white;
+    font-size: 13px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    code {
+      background: none;
+      color: #e2e8f0;
+      font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+    }
+  }
+
+  code {
+    font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+    font-size: 13px;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    padding: 0.25em 0.5em;
+    border-radius: 6px;
+    color: #667eea;
+    font-weight: 600;
+    border: 1px solid rgba(102, 126, 234, 0.2);
+  }
+}
+
+// Props Table
+.props-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: $spacing-lg;
+  font-size: $font-size-sm;
+  border-radius: $radius-md;
+  overflow: hidden;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+
+  thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+    tr th {
+      color: white;
+      border-bottom: none;
+    }
+  }
+
+  th {
+    text-align: left;
+    padding: $spacing-md $spacing-lg;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+  }
+
+  tbody {
+    background: white;
+
+    tr {
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+      }
+
+      &:nth-child(even) {
+        background: rgba(0, 0, 0, 0.02);
+
+        &:hover {
+          background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+        }
+      }
+    }
+  }
+
+  td {
+    padding: $spacing-md $spacing-lg;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    color: $color-neutral-700;
+    line-height: 1.6;
+
+    &:first-child {
+      font-weight: 600;
+      color: $color-neutral-900;
+    }
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  code {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    color: #667eea;
+    font-weight: 600;
+    font-size: 12px;
+    border: 1px solid rgba(102, 126, 234, 0.2);
+  }
+}

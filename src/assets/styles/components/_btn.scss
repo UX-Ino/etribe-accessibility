@@ -1,0 +1,108 @@
+@use "../abstracts" as *;
+
+/* component button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  @include rem(min-height, 44);
+  @include rem(padding, 0 24);
+  border: 1px solid $border-color-light;
+  background: $white;
+  border-radius: $radius-sm;
+  transition: all $transition-fast;
+  cursor: pointer;
+  gap: $spacing-xs;
+
+  // button 공통 - 텍스트
+  .btn-txt {
+    @include f14;
+    font-weight: 500;
+    color: $gray-700;
+  }
+
+  // button 공통 -  icon
+  [class^="ico-"],
+  svg {
+    @include rem(width, 16);
+    @include rem(height, 16);
+  }
+
+  // button 공통 - Hover, Focus
+  &:focus,
+  &:hover {
+    border-color: $gray-300;
+    background-color: $gray-50;
+
+    .btn-txt {
+      color: $gray-900;
+    }
+  }
+
+  // button 공통 - Full
+  &.btn-full {
+    width: 100%;
+  }
+
+  // button 스타일 - Primary
+  &.btn-primary {
+    border-color: $brand-red-600;
+    background: $brand-red-600;
+
+    .btn-txt {
+      color: $white;
+    }
+
+    &:focus,
+    &:hover {
+      background: $brand-red-700;
+      border-color: $brand-red-700;
+
+      .btn-txt {
+        color: $white;
+      }
+    }
+  }
+}
+
+/* component button Group */
+.component-btns {
+  .btns-row {
+    display: flex;
+    justify-content: center;
+    // @include rem(width, calc(100% + 224px));
+    // @include rem(flex, 1 1 500);
+    // @include rem(box-shadow, 0 0 20 #ccc, inset 0 0 5 #eee);
+
+    // btns 공통 - col 영역
+    [class^="btns-col"] {
+      display: flex;
+    }
+
+    // btns row - col 2
+    &.two-col {
+      @include flex-grid((1, 1), 1rem);
+    }
+
+    // btns row - col 3
+    &.three-col {
+      @include flex-grid((1, 1, 1), 1rem);
+    }
+
+    // 버튼 간격 조정
+    .btn+.btn {
+      @include rem(margin-left, 10);
+    }
+  }
+
+  // 버튼 왼쪽 정렬
+  .align-left {
+    justify-content: flex-start;
+  }
+
+  // 버튼 오른쪽 정렬
+  .align-right {
+    justify-content: flex-end;
+  }
+}

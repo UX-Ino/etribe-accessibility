@@ -1,0 +1,254 @@
+// ******************** code comments ********************
+// 기본 변수 세팅
+// ******************** code comments ********************
+$global-background-color: #ffffff;
+$global-font-color: #000000;
+$global-font-size: 10px !default;
+$global-tablet-width: 1023px;
+
+// Font size variables
+$font-size-xs: 12px !default;
+$font-size-sm: 14px !default;
+$font-size-base: 16px !default;
+$font-size-lg: 18px !default;
+$font-size-xl: 20px !default;
+$font-size-2xl: 24px !default;
+$font-size-3xl: 30px !default;
+$font-size-4xl: 36px !default;
+
+// ******************** code comments ********************
+// 언어별 설정
+// ******************** code comments ********************
+$global-font-family: (
+  "ko": ("Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif),
+  "en": ("Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif),
+  "ja": (Meiryo, "メイリオ", "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", sans-serif),
+  "zh": (Helvetica, Arial, "Microsoft Yahei", "微软雅黑", STXihei, "华文细黑", sans-serif)
+);
+$global-line-height: (
+  "ko": (1.15),
+  "en": (1.15),
+  "ja": (1.15),
+  "zh": (1.15)
+);
+$global-word-break: (
+  "ko": (keep-all),
+  "en": (break-all),
+  "ja": (break-all),
+  "zh": (break-all)
+);
+$global-word-wrap: (
+  "ko": (break-word),
+  "en": (break-word),
+  "ja": (break-word),
+  "zh": (break-word)
+);
+$global-letter-spacing: (
+  "ko": (-0.02em),
+  "en": (-0.02em),
+  "ja": (-0.02em),
+  "zh": (-0.02em)
+);
+
+// ******************** code comments ********************
+// z-index 세팅 및 관리
+// ******************** code comments ********************
+$zindex-base: 0;
+$zindex-loading: $zindex-base + 3200;
+$zindex-notification: $zindex-base + 3100;
+$zindex-modal: $zindex-base + 3000;
+$zindex-floating: $zindex-base + 2500;
+$zindex-header: $zindex-base + 2000;
+$zindex-side-area: $zindex-base + 1000;
+$zindex-sticky: $zindex-base + 500;
+$zindex-picker: $zindex-base + 200;
+$zindex-guide: $zindex-base + 100;
+
+// ******************** code comments ********************
+// spacing
+// ******************** code comments ********************
+$space04: 4;
+$space08: 8;
+$space12: 12;
+$space16: 16;
+$space24: 24;
+$space32: 32;
+$space40: 40;
+$space64: 64;
+
+// ******************** code comments ********************
+// 컬러값 변수 설정
+// ******************** code comments ********************
+$font-000000: #000000;
+$font-ffffff: #ffffff;
+$font-e1002a: #e1002a;
+
+// Modern Color Palette
+$color-neutral-50: #f9fafb;
+$color-neutral-100: #f3f4f6;
+$color-neutral-200: #e5e7eb;
+$color-neutral-300: #d1d5db;
+$color-neutral-400: #9ca3af;
+$color-neutral-500: #6b7280;
+$color-neutral-600: #4b5563;
+$color-neutral-700: #374151;
+$color-neutral-800: #1f2937;
+$color-neutral-900: #111827;
+
+$black: #000000; // Legacy / Common
+$white: #ffffff;
+
+// Brand Red Palette (#e1002a)
+$brand-red-50: #fdf2f4;
+$brand-red-100: #fde6e9;
+$brand-red-200: #fbd0d9;
+$brand-red-300: #f7aab9;
+$brand-red-400: #f27a93;
+$brand-red-500: #e94b6d;
+$brand-red-600: #e1002a; // MAIN BRAND COLOR
+$brand-red-700: #be0023;
+$brand-red-800: #9d0222;
+$brand-red-900: #830620;
+
+$color-primary-600: $brand-red-600; // Alias
+
+// Primary Color Aliases
+$color-primary-50: $brand-red-50;
+$color-primary-100: $brand-red-100;
+$color-primary-200: $brand-red-200;
+$color-primary-300: $brand-red-300;
+$color-primary-400: $brand-red-400;
+$color-primary-500: $brand-red-500;
+$color-primary-600: $brand-red-600;
+$color-primary-700: $brand-red-700;
+$color-primary-800: $brand-red-800;
+$color-primary-900: $brand-red-900;
+
+// Radius Variables (Humanize AI Style)
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 16px;
+$radius-xl: 24px;
+$radius-full: 9999px;
+
+// Border Colors
+$border-color-light: #e5e5e5;
+$border-color-default: #d1d5db;
+$border-color-active: $brand-red-600;
+
+// Shadows (Clean & Subtle)
+$shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+$shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+// ******************** code comments ********************
+// Global Body Style (Dot Pattern Background)
+// ******************** code comments ********************
+body {
+  background-color: #ffffff;
+  color: $color-neutral-900;
+  // Dot Pattern
+  background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+  background-size: 24px 24px;
+  min-height: 100vh;
+  position: relative;
+
+  // Vignette Effect
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at 50% 50%, transparent 85%, rgba(225, 0, 42, 0.03));
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+// ... Compat / Legacy Mappings ...
+$blue-50: $brand-red-50;
+$blue-100: $brand-red-100;
+$blue-200: $brand-red-200;
+$blue-300: $brand-red-300;
+$blue-400: $brand-red-400;
+$blue-500: $brand-red-500;
+$blue-600: $brand-red-600;
+$blue-700: $brand-red-700;
+$blue-800: $brand-red-800;
+$blue-900: $brand-red-900;
+
+$green-500: #22c55e;
+$green-600: #16a34a;
+$green-50: #f0fdf4;
+
+// Gray Mappings
+$gray-50: $color-neutral-50;
+$gray-100: $color-neutral-100;
+$gray-200: $color-neutral-200;
+$gray-300: $color-neutral-300;
+$gray-400: $color-neutral-400;
+$gray-500: $color-neutral-500;
+$gray-600: $color-neutral-600;
+$gray-700: $color-neutral-700;
+$gray-800: $color-neutral-800;
+$gray-900: $color-neutral-900;
+
+// Sub Theme Mappings
+$purple-500: $gray-500;
+$orange-500: $brand-red-500;
+
+// ==========================================
+// Legacy Color Variables (Restored for Compatibility)
+// ==========================================
+$font-4051b8: $brand-red-600;
+$font-00bca9: #00bca9;
+$font-ffe53f: #ffe53f;
+$font-222222: #222222;
+$font-333333: #333333;
+$font-555555: #555555;
+$font-666666: #666666;
+$font-999999: #999999;
+$font-cccccc: #cccccc;
+
+$bg-eeeeee: #eeeeee;
+$bg-f5f5f5: #f5f5f5;
+$bg-f9f9f9: #f9f9f9;
+$bg-ffe53f: #ffe53f;
+$bg-e1002a: #e1002a;
+$bg-222222: #222222;
+$bg-333333: #333333;
+$bg-444444: #444444;
+$bg-555555: #555555;
+$bg-2b2b2b: #2b2b2b;
+$bg-e4e9f1: #e4e9f1;
+$bg-4051b8: $brand-red-600;
+$bg-000000: #000000;
+$bg-ffffff: #ffffff;
+
+$line-4051b8: $brand-red-600;
+$line-ffe53f: #ffe53f;
+$line-e1002a: #e1002a;
+$line-222222: #222222;
+$line-cccccc: #cccccc;
+$line-dddddd: #dddddd;
+$line-e5e5e5: #e5e5e5;
+$line-f5f5f5: #f5f5f5;
+$line-eeeeee: #eeeeee;
+$line-666666: #666666;
+$line-999999: #999999;
+$line-000000: #000000;
+
+// Spacing vars
+$spacing-xs: 0.25rem;
+$spacing-sm: 0.5rem;
+$spacing-md: 0.75rem;
+$spacing-lg: 1rem;
+$spacing-xl: 1.5rem;
+$spacing-2xl: 2rem;
+
+// Transitions
+$transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+$transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+$transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
